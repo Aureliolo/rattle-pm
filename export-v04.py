@@ -55,6 +55,9 @@ COMPILE_RE = re.compile(
     r"|types differ"
     r"|syntax error"
     r"|unbound"
+    r"|namespace mismatch"
+    r"|no such target"
+    r"|failed to load"
     r"|unknown",
     re.IGNORECASE,
 )
@@ -132,6 +135,8 @@ def main():
                 outcome = classify_caught(rec.get("detail", ""))
             elif verdict == "SURVIVED":
                 outcome = "survived"
+            elif verdict == "BUILD_FAIL":
+                outcome = "compile_error"
             elif verdict == "NO-OP":
                 outcome = "skipped"
             else:

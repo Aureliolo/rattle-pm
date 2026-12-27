@@ -198,7 +198,7 @@ def census(tree):
     """
     per_example = {}
     totals = {"equation": 0, "implication": 0, "predicate": 0, "bound": 0,
-              "named": 0, "unnamed": 0}
+              "named": 0, "unnamed": 0, "absent": 0}
     kinds = {}
     for rt in sorted(Path(tree).rglob("*.rt")):
         # Group by the example directory (the path component under examples/).
@@ -215,6 +215,11 @@ def census(tree):
         except Exception:
             continue
         for c in contracts:
+            # A fn with no ensures/ensures* clause has no postcondition:
+            # count it as absent so consumers can assert it (#6).
+            if not any(cl["kind"] in ("ensures", "ensures*")
+                       for cl in c["clauses"]):
+                totals["absent"] += 1
             for cl in c["clauses"]:
                 kind = cl["kind"]
                 kinds[kind] = kinds.get(kind, 0) + 1
@@ -260,6 +265,7 @@ def main():
     print("-" * len(header))
     print("%-14s %8s %8s %8s %8s" % (
         "TOTAL", *[str(totals.get(s, 0)) for s in shapes]))
+    print("absent (fn with no postcondition): %d" % totals.get("absent", 0))
     print()
     total = totals["equation"] + totals["implication"] + totals["predicate"] \
         + totals["bound"]

@@ -16,11 +16,16 @@ Per clause it generates two mutants:
 
 Verdicts, per mutant:
 
-  SURVIVED  the mutant builds — the proof cannot tell it from the original,
-            so the clause is not pinned down there
-  CAUGHT    the build fails — the proof rejects the mutant
-  NO-OP     the mutant text equals the original (e.g. `panics_only_if { ⊥ }`
-            mutated to `panics_only_if { ⊥ }`); nothing to build
+  SURVIVED   the mutant builds — the proof cannot tell it from the original,
+             so the clause is not pinned down there
+  CAUGHT     the build fails with a proof diagnostic — the proof rejects
+             the mutant
+  BUILD_FAIL the build fails structurally (target configuration, name
+             resolution, typing) before the proof checker runs; NOT a proof
+             verdict, so coverage tools must not count it as a rejection
+  ERROR      the build fails with an unclassified diagnostic
+  NO-OP      the mutant text equals the original (e.g. `panics_only_if { ⊥ }`
+             mutated to `panics_only_if { ⊥ }`); nothing to build
 
 Clauses are addressed by label, per REFERENCE.md: `fn.kind.label`, or
 `fn.kind.value` when unnamed. A fn may carry several clauses; each is
@@ -117,6 +122,52 @@ def _sanitize(s):
     return re.sub(r"[^A-Za-z0-9.\-]", "-", s)
 
 
+# A CAUGHT mutant means the bazel build returned nonzero WITH a proof
+# diagnostic. That is not the only nonzero outcome: the mutation (or the
+# copied crate) can break name resolution, scoping or typing before the
+# proof checker ever runs. Classify the diagnostic so the JSON separates
+# proof rejections from structural build breaks (#8). export-v04.py mirrors
+# these patterns for its outcome mapping.
+PROOF_RE = re.compile(
+    r"has goals that its tactic doesn't prove"
+    r"|goal does not follow"
+    r"|no occurrence of the path"
+    r"|grind"
+    r"|tactic",
+    re.IGNORECASE,
+)
+COMPILE_RE = re.compile(
+    r"expected type"
+    r"|has no .* that can be named"
+    r"|has no field"
+    r"|is not in scope"
+    r"|is not a field of record"
+    r"|types differ"
+    r"|syntax error"
+    r"|unbound"
+    r"|namespace mismatch"
+    r"|no such target"
+    r"|failed to load"
+    r"|unknown",
+    re.IGNORECASE,
+)
+
+
+def classify_verdict(ok, err):
+    """Map a mutant build result to its verdict.
+
+    SURVIVED  ok build; CAUGHT  proof diagnostic; BUILD_FAIL structural
+    diagnostic (COMPILE_RE); ERROR anything else.
+    """
+    if ok:
+        return "SURVIVED"
+    if PROOF_RE.search(err or ""):
+        return "CAUGHT"
+    if COMPILE_RE.search(err or ""):
+        return "BUILD_FAIL"
+    return "ERROR"
+
+
 def bazel_build(tree, label, timeout=600):
     r = subprocess.run(["bazel", "build", label], cwd=str(tree),
                        capture_output=True, text=True, timeout=timeout)
@@ -202,7 +253,7 @@ def run(tree, crate, keep=False, only=None, only_target=None):
                         tree, mlabel)
                     records.append({
                         "id": mid, "clause": cid, "mutant": mname,
-                        "verdict": "SURVIVED" if ok else "CAUGHT",
+                        "verdict": classify_verdict(ok, err),
                         "detail": "" if ok else err,
                     })
 
@@ -246,9 +297,11 @@ def main():
             line += "  " + rec["detail"][:80]
         print(line)
     print()
-    print("%d mutants: %d survived, %d caught, %d no-op." % (
-        len(result["results"]), counts["SURVIVED"], counts["CAUGHT"],
-        counts["NO-OP"]))
+    print("%d mutants: %d survived, %d caught, %d build-fail, %d error, "
+          "%d no-op." % (
+              len(result["results"]), counts["SURVIVED"], counts["CAUGHT"],
+              counts.get("BUILD_FAIL", 0), counts.get("ERROR", 0),
+              counts["NO-OP"]))
 
 
 if __name__ == "__main__":
