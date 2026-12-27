@@ -12,8 +12,11 @@ contract section filled (the shape saromanov/rattle-coverage expects):
     version, build, functions, contract{producer, profile, mode, control,
     extent, mutants{name -> {function, operator, change, outcome}}}
 
-Outcome mapping: CAUGHT -> rejected (the proof rejects the mutant),
-SURVIVED -> survived, NO-OP -> skipped.
+Outcome mapping: a CAUGHT mutant is classified from its diagnostic - a
+confirmed proof failure -> rejected, a structural build break (name
+resolution, scoping, typing) -> compile_error, anything else -> error.
+SURVIVED -> survived, NO-OP -> skipped. The raw per-crate JSON preserves
+the build exit status and diagnostic; each report mutant points at it.
 
 Usage:
     contract-mutate-rt <tree> <crate> --json > result.json   (per crate)
@@ -29,6 +32,42 @@ OPERATORS = {
     "drop": "Delete the clause entirely; the proof must still hold.",
     "false": "Replace the clause body with the false predicate.",
 }
+
+# A CAUGHT mutant means the bazel build returned nonzero. That is not
+# always a proof rejection: the mutation can break name resolution,
+# scoping or typing before the proof checker ever runs. Classify the
+# diagnostic so the report distinguishes proof rejections from structural
+# build breaks (the v0.4 outcome enum: rejected / compile_error / error).
+PROOF_RE = re.compile(
+    r"has goals that its tactic doesn't prove"
+    r"|goal does not follow"
+    r"|no occurrence of the path"
+    r"|grind"
+    r"|tactic",
+    re.IGNORECASE,
+)
+COMPILE_RE = re.compile(
+    r"expected type"
+    r"|has no .* that can be named"
+    r"|has no field"
+    r"|is not in scope"
+    r"|is not a field of record"
+    r"|types differ"
+    r"|syntax error"
+    r"|unbound"
+    r"|unknown",
+    re.IGNORECASE,
+)
+
+
+def classify_caught(detail):
+    if not detail:
+        return "error"
+    if PROOF_RE.search(detail):
+        return "rejected"
+    if COMPILE_RE.search(detail):
+        return "compile_error"
+    return "error"
 
 
 def find_function(tree: Path, crate: str, fn: str):
@@ -82,27 +121,38 @@ def main():
             cid = rec["clause"]                      # fn.kind.label
             fn = cid.split(".", 1)[0]
             operator = rec["mutant"]
-            key = "%s/%s" % (cid, operator)
+            # Crate-qualify so identities and function refs stay unique and
+            # stable across crates and source paths (two crates may share a
+            # function name; a bare name would collide).
+            fn_ref = "%s::%s" % (crate_rel, fn)
+            cid_ref = "%s::%s" % (crate_rel, cid)
+            key = "%s/%s" % (cid_ref, operator)
             verdict = rec["verdict"]
-            outcome = {"CAUGHT": "rejected", "SURVIVED": "survived",
-                       "NO-OP": "skipped"}.get(verdict, "error")
+            if verdict == "CAUGHT":
+                outcome = classify_caught(rec.get("detail", ""))
+            elif verdict == "SURVIVED":
+                outcome = "survived"
+            elif verdict == "NO-OP":
+                outcome = "skipped"
+            else:
+                outcome = "error"
             entry = {
-                "function": fn,
+                "function": fn_ref,
                 "operator": operator,
                 "change": OPERATORS.get(operator, operator),
                 "outcome": outcome,
             }
-            if outcome == "survived":
-                # check.jq requires an artifact for every survived mutant in
-                # checked mode: point at the kept mutant copy (run with --keep).
-                entry["artifact"] = "build/mutants/%s" % rec["id"]
+            # Artifact: pointer into the raw per-crate record, which
+            # preserves the deterministic mutant id, the exact clause,
+            # the operator, the control build and the build diagnostic.
+            entry["artifact"] = "raw/%s#%s" % (Path(path).stem, rec["id"])
             mutants[key] = entry
-            if fn not in functions:
+            if fn_ref not in functions:
                 loc = find_function(tree, crate_rel, fn)
                 if loc:
-                    functions[fn] = {"path": loc[0], "line": loc[1]}
+                    functions[fn_ref] = {"path": loc[0], "line": loc[1]}
                 else:
-                    functions[fn] = {"path": "(unresolved)", "line": 0}
+                    functions[fn_ref] = {"path": "(unresolved)", "line": 0}
 
     report = {
         "version": "0.4",
@@ -113,7 +163,8 @@ def main():
             "target": args.target,
             "features": [],
             "scope": "all",
-            "tests": True,
+            # A proof-enabled build, not a separate test run.
+            "tests": False,
             "toolchain": "rattle @ %s" % args.revision[:12],
         },
         "functions": functions,
@@ -132,13 +183,13 @@ def main():
         print(text)
     else:
         Path(args.out).write_text(text + "\n")
-        n = len(mutants)
-        caught = sum(1 for m in mutants.values() if m["outcome"] == "rejected")
-        survived = sum(1 for m in mutants.values() if m["outcome"] == "survived")
-        skipped = sum(1 for m in mutants.values() if m["outcome"] == "skipped")
-        print("wrote %s: %d mutants (%d rejected, %d survived, %d skipped), "
-              "%d functions" % (args.out, n, caught, survived, skipped,
-                                len(functions)), file=sys.stderr)
+        counts = {}
+        for m in mutants.values():
+            counts[m["outcome"]] = counts.get(m["outcome"], 0) + 1
+        print("wrote %s: %d mutants (%s), %d functions" % (
+            args.out, len(mutants),
+            ", ".join("%s %d" % (k, v) for k, v in sorted(counts.items())),
+            len(functions)), file=sys.stderr)
 
 
 if __name__ == "__main__":
