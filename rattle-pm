@@ -359,8 +359,8 @@ def cmd_add(args):
     if tag:
         spec["tag"] = tag
     (m.setdefault("dependencies", {}))[name] = spec
-    (root / MANIFEST).write_text(dump_manifest(m))
     entries, warnings = resolve_all(m, root)
+    (root / MANIFEST).write_text(dump_manifest(m))
     write_lock(entries)
     for w in warnings:
         print("rattle-pm: warning: %s" % w)

@@ -81,6 +81,14 @@ class InstallTests(unittest.TestCase):
         self.assertIn("rattle.lock is stale", result.stderr)
         self.assertEqual(self.lock.read_bytes(), before)
 
+    def test_failed_add_keeps_the_installed_tag(self):
+        manifest = self.project / "rattle.toml"
+        before = manifest.read_bytes(), self.lock.read_bytes()
+        result = self.pm(self.project, "add", self.dep.as_uri() + "@v0.1.1", expected=1)
+        self.assertIn("has no tag v0.1.1", result.stderr)
+        self.assertEqual((manifest.read_bytes(), self.lock.read_bytes()), before)
+        self.pm(self.project, "install", "--frozen")
+
     def test_frozen_rejects_changed_tag_then_install_updates_lock(self):
         self.publish_new_tag()
         original = tomllib.loads(self.lock.read_text())["package"][0]
