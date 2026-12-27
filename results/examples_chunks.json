@@ -1,0 +1,132 @@
+{
+  "crate": "/home/ubuntu/rattle-fork/rattle/examples/chunks",
+  "original": "PROVED",
+  "results": [
+    {
+      "id": "001-each-chunk-requires-has-size",
+      "clause": "each_chunk.requires.has_size",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `each_chunk` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "002-each-chunk-requires-has-size",
+      "clause": "each_chunk.requires.has_size",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `number_rows` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "003-each-chunk-requires-is-ready",
+      "clause": "each_chunk.requires.is_ready",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `each_chunk` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "004-each-chunk-requires-is-ready",
+      "clause": "each_chunk.requires.is_ready",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `number_rows` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "005-each-chunk-ensures-value",
+      "clause": "each_chunk.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `record {result : \u22a4}` has no field `ensures` \u2014 its fields are `result` \u2014 computed, `record {result : \u22a4}` reads `record {result : Unit {0}}`"
+    },
+    {
+      "id": "006-each-chunk-ensures-value",
+      "clause": "each_chunk.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.number_rows-returns-goal`: module `Rattle.chunks.crate.needs` has no `number_rows-returns-goal` that can be named from here (names in it that begin alike: `number_rows-at-each_chunk-allowed`, `number_rows-at-each_chunk-requires-clause-has_size`, `number_rows-at-each_chunk-requires-clause-is_ready`, `number_rows-callee-0`, `number_rows-closure-1-Fn-call-at-returns`, `number_rows-closure-1-Fn-call-callee-0`, `number_rows-closure-1-Fn-call-found`, `number_rows-closure-1-Fn-call-known-0`)"
+    },
+    {
+      "id": "007-each-chunk-panics-only-if-value",
+      "clause": "each_chunk.panics_only_if.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `number_rows` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "008-each-chunk-panics-only-if-value",
+      "clause": "each_chunk.panics_only_if.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `each_chunk` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "009-between-requires-value",
+      "clause": "between.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: record `Rattle.chunks.crate.needs.between-known-2` has no field `requires`"
+    },
+    {
+      "id": "010-between-requires-value",
+      "clause": "between.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.between-work-requires-goal`: module `Rattle.chunks.crate.needs` has no `between-work-requires-goal` that can be named from here (names in it that begin alike: `between-work-allowed-goal`, `between-at-join-allowed`, `between-at-work-allowed`, `between-callee-2`, `between-closure-1-FnOnce-call_once-at-between-allowed`, `between-closure-1-FnOnce-call_once-at-between-requires`, `between-closure-1-FnOnce-call_once-at-returns`, `between-closure-1-FnOnce-call_once-between-allowed-goal`)"
+    },
+    {
+      "id": "011-between-ensures-value",
+      "clause": "between.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.between-returns-then-half-eq0-goal`: module `Rattle.chunks.crate.needs` has no `between-returns-then-half-eq0-goal` that can be named from here (names in it that begin alike: `between-at-join-allowed`, `between-at-join-requires`, `between-at-overflow_add-middle`, `between-at-overflow_mul-front`, `between-at-overflow_sub-half`, `between-at-split_at_mut-front-requires`, `between-at-work-allowed`, `between-at-work-requires`)"
+    },
+    {
+      "id": "012-between-ensures-value",
+      "clause": "between.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `AllDone {A = g.T.Value} (\u03bb z. g.F-Fn.post it.args.work.now z (tt {0})) it.args.first it.args.size record {old = it.args.items.old; new = it.args.items.new}`"
+    },
+    {
+      "id": "013-between-panics-only-if-value",
+      "clause": "between.panics_only_if.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `each_chunk` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "014-between-panics-only-if-value",
+      "clause": "between.panics_only_if.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `between` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "015-number-rows-requires-value",
+      "clause": "number_rows.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: record `Rattle.chunks.crate.needs.number_rows-known-3` has no field `requires`"
+    },
+    {
+      "id": "016-number-rows-requires-value",
+      "clause": "number_rows.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.number_rows-returns-goal`: module `Rattle.chunks.crate.needs` has no `number_rows-returns-goal` that can be named from here (names in it that begin alike: `number_rows-at-each_chunk-allowed`, `number_rows-callee-0`, `number_rows-closure-1-Fn-call-at-returns`, `number_rows-closure-1-Fn-call-callee-0`, `number_rows-closure-1-Fn-call-found`, `number_rows-closure-1-Fn-call-known-0`, `number_rows-closure-1-Fn-call-lemma`, `number_rows-closure-1-Fn-call-needs`)"
+    },
+    {
+      "id": "017-number-rows-ensures-value",
+      "clause": "number_rows.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.number_rows-returns-goal`: module `Rattle.chunks.crate.needs` has no `number_rows-returns-goal` that can be named from here (names in it that begin alike: `number_rows-at-each_chunk-allowed`, `number_rows-at-each_chunk-requires-clause-has_size`, `number_rows-at-each_chunk-requires-clause-is_ready`, `number_rows-callee-0`, `number_rows-closure-1-Fn-call-at-returns`, `number_rows-closure-1-Fn-call-callee-0`, `number_rows-closure-1-Fn-call-found`, `number_rows-closure-1-Fn-call-known-0`)"
+    },
+    {
+      "id": "018-number-rows-ensures-value",
+      "clause": "number_rows.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `number_rows-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.pixels it.args.width record {}`"
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "crate": "/home/ubuntu/rattle-fork/rattle/examples/ray_tracer",
+  "original": "PROVED",
+  "results": [
+    {
+      "id": "001-line-requires-value",
+      "clause": "line.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: record `needs.dice-line-known-0` has no field `requires` \u2014 the fields that can be named here are `this-call`, `args`, `ranges`, `ranges-slope`, `ranges-start`"
+    },
+    {
+      "id": "002-line-requires-value",
+      "clause": "line.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.dice-line-returns-goal`: module `Rattle.plain.crate.needs` has no `dice-line-returns-goal` that can be named from here (names in it that begin alike: `dice-line-known-0`, `dice-line-lemma`, `dice-line-needs`, `dice-line-no_answers`, `dice-line-subject`, `dice-shifted-at-cast-dice`, `dice-shifted-at-cast-pixel`, `dice-shifted-at-in_bounds-noise`)"
+    },
+    {
+      "id": "003-line-ensures-value",
+      "clause": "line.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.dice-line-returns-goal`: module `Rattle.plain.crate.needs` has no `dice-line-returns-goal` that can be named from here (names in it that begin alike: `dice-line-at-overflow_add-result`, `dice-line-at-overflow_add-result-2`, `dice-line-at-overflow_mul-result`, `dice-line-at-overflow_mul-result-2`, `dice-line-at-overflow_mul-result-3`, `dice-line-known-0`, `dice-line-lemma`, `dice-line-needs`)"
+    },
+    {
+      "id": "004-line-ensures-value",
+      "clause": "line.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `on_line (?0 this_target known) known.args.i \u2261 get_or (line (?0 this_target known)) known.args.i 0`"
+    },
+    {
+      "id": "005-shifted-requires-value",
+      "clause": "shifted.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `dice-shifted` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "006-shifted-requires-value",
+      "clause": "shifted.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.dice-shifted-returns-goal`: module `Rattle.plain.crate.needs` has no `dice-shifted-returns-goal` that can be named from here (names in it that begin alike: `dice-shifted-at-loop-i-init`, `dice-shifted-at-loop-i-preserved`, `dice-shifted-at-loop-i-smaller`, `dice-shifted-callee-0`, `dice-shifted-callee-1`, `dice-shifted-callee-2`, `dice-shifted-callee-3`, `dice-shifted-callees`)"
+    },
+    {
+      "id": "007-shifted-ensures-value",
+      "clause": "shifted.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.dice-shifted-returns-goal`: module `Rattle.plain.crate.needs` has no `dice-shifted-returns-goal` that can be named from here (names in it that begin alike: `dice-shifted-at-cast-dice`, `dice-shifted-at-cast-pixel`, `dice-shifted-at-in_bounds-noise`, `dice-shifted-at-in_bounds-shift`, `dice-shifted-at-line-requires`, `dice-shifted-at-loop-i-init`, `dice-shifted-at-loop-i-preserved`, `dice-shifted-at-loop-i-smaller`)"
+    },
+    {
+      "id": "008-shifted-ensures-value",
+      "clause": "shifted.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `dice-shifted-ensures-as-written {\ud835\udcc1} record {} known.this-call known.args.noise known.args.pixel known.args.throw known.loop-i.dice`"
+    },
+    {
+      "id": "009-render-ensures-value",
+      "clause": "render.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.render-returns-goal`: module `Rattle.plain.crate.needs` has no `render-returns-goal` that can be named from here (names in it that begin alike: `render-at-cast-height`, `render-at-cast-width`, `render-at-loop-at-init`, `render-at-loop-at-preserved`, `render-at-loop-at-smaller`, `render-at-overflow_mul-width`, `render-at-pixel-requires`, `render-callee-2`)"
+    },
+    {
+      "id": "010-render-ensures-value",
+      "clause": "render.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: a tuple is checked against `render-ensures-as-written {1 \u2294 \ud835\udcc1} record {} known.this-call known.args.scene known.loop-at.pixels`, which is not a `\u00d7` type"
+    },
+    {
+      "id": "011-radiance-requires-value",
+      "clause": "radiance.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.bounces` = 1429, `Nat.\u25cc-\u25cc (Nat.\u25cc*\u25cc 7 known.args.bounces) 3` = 10000, `address_space known.target` = 1430, `Nat.\u25cc^\u25cc 2 usize_bits` = 1430, `Nat.\u25cc-\u25cc known.args.bounces 1` = 1428, and 0 for every other atom. It read 60 hypotheses about numbers, 60 of them from the fields of hypotheses that are records, and split 1 time(s), of which this is one case. 52 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 23 in reach that it does not read. It could not look into what is stated by `Rattle.optics.specs.Solids.Strikes`, `Rattle.optics.specs.Solids.Passes`, `reals.Field.CompleteField.\u25cc\u2264\u25cc`, `Rattle.optics.specs.Solids.Touches`, which do not unfold here. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`"
+    },
+    {
+      "id": "012-radiance-requires-value",
+      "clause": "radiance.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.light-impl-Tracer-radiance-returns-then-bounces-eq0-goal`: module `Rattle.plain.crate.needs` has no `light-impl-Tracer-radiance-returns-then-bounces-eq0-goal`"
+    },
+    {
+      "id": "013-radiance-ensures-value",
+      "clause": "radiance.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.light-impl-Tracer-radiance-returns-then-bounces-eq0-goal`: module `Rattle.plain.crate.needs` has no `light-impl-Tracer-radiance-returns-then-bounces-eq0-goal`"
+    },
+    {
+      "id": "014-radiance-ensures-value",
+      "clause": "radiance.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `\u22a5`"
+    },
+    {
+      "id": "015-sunlight-ensures-value",
+      "clause": "sunlight.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.light-impl-Tracer-sunlight-returns-else-first_hit-goal`: module `Rattle.plain.crate.needs` has no `light-impl-Tracer-sunlight-returns-else-first_hit-goal` that can be named from here (names in it that begin alike: `light-impl-Tracer-sunlight-lemma`, `light-impl-Tracer-sunlight-needs`, `light-impl-Tracer-sunlight-no_answers`, `light-impl-Tracer-sunlight-subject`, `light-impl-Tracer-first_hit-at-loop-thing-finite`, `light-impl-Tracer-first_hit-at-loop-thing-init`, `light-impl-Tracer-first_hit-at-loop-thing-preserved`, `light-impl-Tracer-first_hit-at-loop-thing-smaller`)"
+    },
+    {
+      "id": "016-sunlight-ensures-value",
+      "clause": "sunlight.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `\u22a5`"
+    },
+    {
+      "id": "017-first-hit-ensures-value",
+      "clause": "first_hit.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.light-impl-Tracer-first_hit-returns-goal`: module `Rattle.plain.crate.needs` has no `light-impl-Tracer-first_hit-returns-goal` that can be named from here (names in it that begin alike: `light-impl-Tracer-first_hit-at-loop-thing-finite`, `light-impl-Tracer-first_hit-at-loop-thing-init`, `light-impl-Tracer-first_hit-at-loop-thing-preserved`, `light-impl-Tracer-first_hit-at-loop-thing-smaller`, `light-impl-Tracer-first_hit-callee-0`, `light-impl-Tracer-first_hit-callee-1`, `light-impl-Tracer-first_hit-callee-2`, `light-impl-Tracer-first_hit-callee-3`)"
+    },
+    {
+      "id": "018-first-hit-ensures-value",
+      "clause": "first_hit.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `known.args.self.scene.now.things` in the goal `light-impl-Tracer-first_hit-ensures-as-written {1 \u2294 \ud835\udcc1} record {} known.this-call known.args.self known.args.ray known.loop-thing.first`"
+    },
+    {
+      "id": "019-fixed-ensures-value",
+      "clause": "fixed.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `search`: no proof of `Estimate known.add.result (fixed known.args.radius + \u03b5 / 2)` was found. A deeper search would find nothing either. These fit the goal, but a premise of each was left unproved: `given`, `plus`, `record { \u2026 }`. An argument that a lemma's conclusion does not show, such as the middle term of a transitivity, is taken only from a hypothesis or a listed term that proves a premise: list the lemma for that premise with its arguments. A field that is a function, such as `known.this-call.ends`, is a lemma only where it is listed. It could not look into what is stated by `\u25cc\u2264\u25cc`, which does not unfold here"
+    },
+    {
+      "id": "020-fixed-ensures-value",
+      "clause": "fixed.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ray-impl-Ray-chord-returns-then-reach-lt0-goal`: module `Rattle.plain.crate.needs` has no `ray-impl-Ray-chord-returns-then-reach-lt0-goal` that can be named from here (names in it that begin alike: `ray-impl-Ray-chord-callee-0`, `ray-impl-Ray-chord-callee-1`, `ray-impl-Ray-chord-callee-2`, `ray-impl-Ray-chord-callee-3`, `ray-impl-Ray-chord-callee-4`, `ray-impl-Ray-chord-callee-5`, `ray-impl-Ray-chord-callee-6`, `ray-impl-Ray-chord-callees`)"
+    },
+    {
+      "id": "021-point-ensures-value",
+      "clause": "point.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `search`: no proof of `Estimate known.dot-middle.result (middle r known.args.center)`"
+    },
+    {
+      "id": "022-point-ensures-value",
+      "clause": "point.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ray-impl-Ray-chord-returns-then-reach-lt0-goal`: module `Rattle.plain.crate.needs` has no `ray-impl-Ray-chord-returns-then-reach-lt0-goal` that can be named from here (names in it that begin alike: `ray-impl-Ray-chord-callee-0`, `ray-impl-Ray-chord-callee-1`, `ray-impl-Ray-chord-callee-2`, `ray-impl-Ray-chord-callee-3`, `ray-impl-Ray-chord-callee-4`, `ray-impl-Ray-chord-callee-5`, `ray-impl-Ray-chord-callee-6`, `ray-impl-Ray-chord-callees`)"
+    },
+    {
+      "id": "023-fraction-ensures-value",
+      "clause": "fraction.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `record {result : Float; range : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result}` has no field `ensures` \u2014 its fields are `result`, `range`"
+    },
+    {
+      "id": "024-fraction-ensures-value",
+      "clause": "fraction.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.light-impl-Tracer-radiance-returns-goal`: module `Rattle.plain.crate.needs` has no `light-impl-Tracer-radiance-returns-goal` that can be named from here (names in it that begin alike: `light-impl-Tracer-radiance-returns-else-first_hit-goal`, `light-impl-Tracer-radiance-returns-then-bounces-eq0-goal`, `light-impl-Tracer-radiance-returns-then-t-le0-goal`, `light-impl-Tracer-radiance-radiance-light-smaller-goal`, `light-impl-Tracer-radiance-radiance-smaller-goal`, `light-impl-Tracer-radiance-at-in_bounds-dice`, `light-impl-Tracer-radiance-at-index-requires`, `light-impl-Tracer-radiance-at-overflow_sub-left`)"
+    },
+    {
+      "id": "025-color-ensures-value",
+      "clause": "color.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `search`: no proof of `Estimate known.mul.result.x (color known.args.self.scene.now.sun.color \u229b max (ray.toward \u00b7 n) (\ud835\udfd8 {R = \u211d})).x \u00d7 Estimate known.mul.result.y (color known.args.self.scene.now.sun.color \u229b max (ray.toward \u00b7 n) (\ud835\udfd8 {R = \u211d})).y \u00d7 Estimate known.mul.result.z (color known.args.self.scene.now.sun.color \u229b max (ray.toward \u00b7 n) (\ud835\udfd8 {R = \u211d})).z`"
+    },
+    {
+      "id": "026-color-ensures-value",
+      "clause": "color.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.light-impl-Tracer-sunlight-returns-goal`: module `Rattle.plain.crate.needs` has no `light-impl-Tracer-sunlight-returns-goal` that can be named from here (names in it that begin alike: `light-impl-Tracer-sunlight-returns-else-first_hit-goal`, `light-impl-Tracer-sunlight-at-returns-else-first_hit`, `light-impl-Tracer-sunlight-known-0`, `light-impl-Tracer-sunlight-known-1`, `light-impl-Tracer-sunlight-known-2`, `light-impl-Tracer-sunlight-known-3`, `light-impl-Tracer-sunlight-known-4`, `light-impl-Tracer-sunlight-known-5`)"
+    },
+    {
+      "id": "027-die-ensures-value",
+      "clause": "die.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `record {result : Float; range : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result}` has no field `ensures` \u2014 its fields are `result`, `range`"
+    },
+    {
+      "id": "028-die-ensures-value",
+      "clause": "die.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.light-impl-Tracer-radiance-returns-goal`: module `Rattle.plain.crate.needs` has no `light-impl-Tracer-radiance-returns-goal` that can be named from here (names in it that begin alike: `light-impl-Tracer-radiance-returns-else-first_hit-goal`, `light-impl-Tracer-radiance-returns-then-bounces-eq0-goal`, `light-impl-Tracer-radiance-returns-then-t-le0-goal`, `light-impl-Tracer-radiance-radiance-light-smaller-goal`, `light-impl-Tracer-radiance-radiance-smaller-goal`, `light-impl-Tracer-radiance-at-in_bounds-dice`, `light-impl-Tracer-radiance-at-index-requires`, `light-impl-Tracer-radiance-at-overflow_sub-left`)"
+    },
+    {
+      "id": "029-on-sphere-ensures-value",
+      "clause": "on_sphere.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `search`: no proof of `Estimate way.add.result.x (\u25cc+\u25cc {R = \u211d} ((coe 0 1 (i. IsFirst r known.args.self.scene.now.things (known.in-Some.is i)) (known.first_hit-thing.ensures.value r tracks)).1.strikes (le_false known.in-Some.field-0.1.t nought (coe 0 1 (i. IsFirst r known.args.self.scene.now.things (known.in-Some.is i)) (known.first_hit-thing.ensures.value r tracks)).1.finite (tt {0}) known.if-t-le0.is)).1.x (on_sphere ((rat {R = \u211d} (mk record {plus = way.element-dice-2.value; minus = 0; den = 1; den-pos = zero-lt-suc 0}) + \ud835\udfd9 {R = \u211d} / 2) * rat {R = \u211d} (1 // 65536)) ((rat {R = \u211d} (mk record {plus = way.element-dice-3.value; minus = 0; den = 1; den-pos = zero-lt-suc 0}) + \ud835\udfd9 {R = \u211d} / 2) * rat {R = \u211d} (1 // 65536))).x) \u00d7 Estimate way.add.result.y (\u25cc+\u25cc {R = \u211d} ((coe 0 1 (i. IsFirst r known.args.self.scene.now.things (known.in-Some.is i)) (known.first_hit-thing.ensures.value r tracks))\u2026[983 bytes]\u2026ecord {plus = way.element-dice-2.value; minus = 0; den = 1; den-pos = zero-lt-suc 0}) + \ud835\udfd9 {R = \u211d} / 2) * rat {R = \u211d} (1 // 65536)) ((rat {R = \u211d} (mk record {plus = way.element-dice-3.value; minus = 0; den = 1; den-pos = zero-lt-suc 0}) + \ud835\udfd9 {R = \u211d} / 2) * rat {R = \u211d} (1 // 65536))).z)`"
+    },
+    {
+      "id": "030-on-sphere-ensures-value",
+      "clause": "on_sphere.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `reify`: no clause of the evaluator reads `(elim way.on_sphere.ensures.value as (\u03bb x. Estimate way.add.result.x (\u25cc+\u25cc {R = \u211d} ((coe 0 1 (i. IsFirst r known.args.self.scene.now.things (known.in-Some.is i)) (known.first_hit-thing.ensures.value r tracks)).1.strikes (le_false known.in-Some.field-0.1.t nought (coe 0 1 (i. IsFirst r known.args.self.scene.now.things (known.in-Some.is i)) (known.first_hit-thing.ensures.value r tracks)).1.finite (tt {0}) known.if-t-le0.is)).1.x (on_sphere ((rat {R = \u211d} (mk record {plus = way.element-dice-2.value; minus = 0; den = 1; den-pos = zero-lt-suc 0}) + \ud835\udfd9 {R = \u211d} / 2) * rat {R = \u211d} (1 // 65536)) ((rat {R = \u211d} (mk record {plus = way.element-dice-3.value; minus = 0; den = 1; den-pos = zero-lt-suc 0}) + \ud835\udfd9 {R = \u211d} / 2) * rat {R = \u211d} (1 // 65536))).x) \u00d7 Estimate way.add.result.y (\u25cc+\u25cc {R = \u211d} ((coe 0 1 (i. IsFirst r known.args.self.scene.now.things (known.in-Some.is i)) (kn\u2026[1041 bytes]\u2026way.element-dice-2.value; minus = 0; den = 1; den-pos = zero-lt-suc 0}) + \ud835\udfd9 {R = \u211d} / 2) * rat {R = \u211d} (1 // 65536)) ((rat {R = \u211d} (mk record {plus = way.element-dice-3.value; minus = 0; den = 1; den-pos = zero-lt-suc 0}) + \ud835\udfd9 {R = \u211d} / 2) * rat {R = \u211d} (1 // 65536))).z)) [ ]).0.Needs`"
+    },
+    {
+      "id": "031-across-requires-value",
+      "clause": "across.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: record `needs.numbers-across-known-0` has no field `requires` \u2014 the fields that can be named here are `this-call`, `args`, `ranges`, `die`, `add`, `div`"
+    },
+    {
+      "id": "032-across-requires-value",
+      "clause": "across.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.numbers-across-returns-goal`: module `Rattle.plain.crate.needs` has no `numbers-across-returns-goal` that can be named from here (names in it that begin alike: `numbers-across-known-0`, `numbers-across-lemma`, `numbers-across-needs`, `numbers-across-no_answers`, `numbers-across-subject`, `numbers-color-at-returns`, `numbers-color-known-0`, `numbers-color-lemma`)"
+    },
+    {
+      "id": "033-across-ensures-value",
+      "clause": "across.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.numbers-across-returns-goal`: module `Rattle.plain.crate.needs` has no `numbers-across-returns-goal` that can be named from here (names in it that begin alike: `numbers-across-lemma`, `numbers-across-needs`, `numbers-across-no_answers`, `numbers-across-subject`, `numbers-color-at-returns`, `numbers-color-known-0`, `numbers-color-lemma`, `numbers-color-needs`)"
+    },
+    {
+      "id": "034-across-ensures-value",
+      "clause": "across.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: computed as far as they go, the two types are `\u22a5` (expected) and `Near (?1 this_target known) (?2 this_target known) (?3 this_target known) (?4 this_target known)` (found)"
+    },
+    {
+      "id": "035-develop-ensures-value",
+      "clause": "develop.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.numbers-develop-returns-goal`: module `Rattle.plain.crate.needs` has no `numbers-develop-returns-goal` that can be named from here (names in it that begin alike: `numbers-develop-lemma`, `numbers-develop-needs`, `numbers-develop-no_answers`, `numbers-develop-subject`, `numbers-die-at-returns`, `numbers-die-known-0`, `numbers-die-lemma`, `numbers-die-needs`)"
+    },
+    {
+      "id": "036-develop-ensures-value",
+      "clause": "develop.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: write 1 pattern in each clause and bind the rest in the body by `\u03bb`, or give the type more arguments \u2014 the clauses write 3 patterns, and the declared type has only 1 explicit argument"
+    },
+    {
+      "id": "037-pixel-requires-value",
+      "clause": "pixel.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `picture-impl-Tracer-pixel` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "038-pixel-requires-value",
+      "clause": "pixel.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.picture-impl-Tracer-pixel-returns-goal`: module `Rattle.plain.crate.needs` has no `picture-impl-Tracer-pixel-returns-goal` that can be named from here (names in it that begin alike: `picture-impl-Tracer-pixel-at-loop-throw-init`, `picture-impl-Tracer-pixel-at-loop-throw-preserved`, `picture-impl-Tracer-pixel-at-loop-throw-smaller`, `picture-impl-Tracer-pixel-callee-0`, `picture-impl-Tracer-pixel-callee-1`, `picture-impl-Tracer-pixel-callee-2`, `picture-impl-Tracer-pixel-callee-3`, `picture-impl-Tracer-pixel-callee-4`)"
+    },
+    {
+      "id": "039-pixel-ensures-value",
+      "clause": "pixel.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.picture-impl-Tracer-pixel-returns-goal`: module `Rattle.plain.crate.needs` has no `picture-impl-Tracer-pixel-returns-goal` that can be named from here (names in it that begin alike: `picture-impl-Tracer-pixel-at-cast-mean`, `picture-impl-Tracer-pixel-at-cast-x`, `picture-impl-Tracer-pixel-at-cast-x-2`, `picture-impl-Tracer-pixel-at-loop-throw-init`, `picture-impl-Tracer-pixel-at-loop-throw-preserved`, `picture-impl-Tracer-pixel-at-loop-throw-smaller`, `picture-impl-Tracer-pixel-at-nonzero_div-x`, `picture-impl-Tracer-pixel-at-nonzero_rem-x`)"
+    },
+    {
+      "id": "040-pixel-ensures-value",
+      "clause": "pixel.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: a tuple is checked against `\u22a5`, which is not a `\u00d7` type"
+    },
+    {
+      "id": "041-sample-requires-value",
+      "clause": "sample.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `picture-impl-Tracer-sample` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "042-sample-requires-value",
+      "clause": "sample.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.picture-impl-Tracer-sample-returns-goal`: module `Rattle.plain.crate.needs` has no `picture-impl-Tracer-sample-returns-goal` that can be named from here (names in it that begin alike: `picture-impl-Tracer-sample-callee-0`, `picture-impl-Tracer-sample-callee-1`, `picture-impl-Tracer-sample-callee-2`, `picture-impl-Tracer-sample-callee-3`, `picture-impl-Tracer-sample-callee-4`, `picture-impl-Tracer-sample-callee-5`, `picture-impl-Tracer-sample-callee-6`, `picture-impl-Tracer-sample-callee-7`)"
+    },
+    {
+      "id": "043-sample-ensures-value",
+      "clause": "sample.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.picture-impl-Tracer-sample-returns-goal`: module `Rattle.plain.crate.needs` has no `picture-impl-Tracer-sample-returns-goal` that can be named from here (names in it that begin alike: `picture-impl-Tracer-sample-radiance-requires-goal`, `picture-impl-Tracer-sample-across-2-requires-goal`, `picture-impl-Tracer-sample-across-requires-goal`, `picture-impl-Tracer-sample-at-across-2-requires`, `picture-impl-Tracer-sample-at-across-requires`, `picture-impl-Tracer-sample-at-index-requires`, `picture-impl-Tracer-sample-at-radiance-requires`, `picture-impl-Tracer-sample-callee-0`)"
+    },
+    {
+      "id": "044-sample-ensures-value",
+      "clause": "sample.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `get_or known.args.dice.now 0 0` in the goal `\u22a5` (looked inside `Rattle.plain.crate.contracts.picture-impl-Tracer-sample-ensures-as-written`)"
+    },
+    {
+      "id": "045-aim-ensures-value",
+      "clause": "aim.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ray-impl-Ray-aim-returns-goal`: module `Rattle.plain.crate.needs` has no `ray-impl-Ray-aim-returns-goal` that can be named from here (did you mean `ray-impl-Ray-hit-returns-goal`?)"
+    },
+    {
+      "id": "046-aim-ensures-value",
+      "clause": "aim.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `\u22a5`"
+    },
+    {
+      "id": "047-aim-ensures-sighted",
+      "clause": "aim.ensures.sighted",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ray-impl-Ray-aim-returns-clause-sighted-goal`: module `Rattle.plain.crate.needs` has no `ray-impl-Ray-aim-returns-clause-sighted-goal` that can be named from here (names in it that begin alike: `ray-impl-Ray-aim-returns-goal`, `ray-impl-Ray-aim-at-returns`, `ray-impl-Ray-aim-known-0`, `ray-impl-Ray-aim-lemma`, `ray-impl-Ray-aim-needs`, `ray-impl-Ray-aim-subject`, `ray-impl-Ray-chord-at-returns`, `ray-impl-Ray-chord-at-returns-then-reach-lt0`)"
+    },
+    {
+      "id": "048-aim-ensures-sighted",
+      "clause": "aim.ensures.sighted",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `\u22a5`"
+    },
+    {
+      "id": "049-hit-ensures-value",
+      "clause": "hit.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `record {result : option-Option-Value ray-Hit-Value; range-variants : record {Some : (this-field-0 : ray-Hit-Value) \u2192 Equal {1 \u2294 \ud835\udcc1} (option-Option-Value ray-Hit-Value) result (option-Option-make-Some {1 \u2294 \ud835\udcc1} ray-Hit-Value this-field-0) \u2192 BothFacts {1 \u2294 \ud835\udcc1} (InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) this-field-0.t) (BothFacts {1 \u2294 \ud835\udcc1} (InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) this-field-0.point.x) (BothFacts {1 \u2294 \ud835\udcc1} (InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) this-field-0.point.y) (BothFacts {1 \u2294 \ud835\udcc1} (InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) this-field-0.point.z) (BothFacts {1 \u2294 \ud835\udcc1} (InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) this-field-0.normal.x) (BothFacts {1 \u2294 \ud835\udcc1} (InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) this-field-0.normal.y) (InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) this-field-0.normal.z))))))}}`"
+    },
+    {
+      "id": "050-hit-ensures-value",
+      "clause": "hit.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this is applied to an argument but has type `ray-impl-Ray-hit-ensures-as-written {1 \u2294 \ud835\udcc1} record {} known.this-call known.args.ray known.in-Some.field-0.now.shape known.hit.result`"
+    },
+    {
+      "id": "051-hit-ball-ensures-value",
+      "clause": "hit_ball.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ray-impl-Ray-hit_ball-returns-else-chord-goal`: module `Rattle.plain.crate.needs` has no `ray-impl-Ray-hit_ball-returns-else-chord-goal` that can be named from here (names in it that begin alike: `ray-impl-Ray-hit_ball-lemma`, `ray-impl-Ray-hit_ball-needs`, `ray-impl-Ray-hit_ball-no_answers`, `ray-impl-Ray-hit_ball-subject`, `ray-impl-Ray-hit_block-at-returns`, `ray-impl-Ray-hit_block-callee-0`, `ray-impl-Ray-hit_block-callee-1`, `ray-impl-Ray-hit_block-callee-2`)"
+    },
+    {
+      "id": "052-hit-ball-ensures-value",
+      "clause": "hit_ball.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `\u22a5`"
+    },
+    {
+      "id": "053-chord-ensures-value",
+      "clause": "chord.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ray-impl-Ray-chord-returns-then-reach-lt0-goal`: module `Rattle.plain.crate.needs` has no `ray-impl-Ray-chord-returns-then-reach-lt0-goal` that can be named from here (names in it that begin alike: `ray-impl-Ray-chord-lemma`, `ray-impl-Ray-chord-needs`, `ray-impl-Ray-chord-no_answers`, `ray-impl-Ray-chord-subject`, `ray-impl-Ray-aim-at-returns`, `ray-impl-Ray-aim-at-returns-clause-sighted`, `ray-impl-Ray-aim-known-0`, `ray-impl-Ray-aim-lemma`)"
+    },
+    {
+      "id": "054-chord-ensures-value",
+      "clause": "chord.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `\u22a5`"
+    },
+    {
+      "id": "055-hit-block-ensures-value",
+      "clause": "hit_block.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ray-impl-Ray-hit_block-returns-goal`: module `Rattle.plain.crate.needs` has no `ray-impl-Ray-hit_block-returns-goal` that can be named from here (names in it that begin alike: `ray-impl-Ray-hit_block-callee-0`, `ray-impl-Ray-hit_block-callee-1`, `ray-impl-Ray-hit_block-callee-2`, `ray-impl-Ray-hit_block-callee-3`, `ray-impl-Ray-hit_block-callee-4`, `ray-impl-Ray-hit_block-callee-5`, `ray-impl-Ray-hit_block-callees`, `ray-impl-Ray-hit_block-claims`)"
+    },
+    {
+      "id": "056-hit-block-ensures-value",
+      "clause": "hit_block.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `ray-impl-Ray-hit_block-ensures-as-written {1 \u2294 \ud835\udcc1} record {} known.this-call known.args.self known.args.low known.args.high known.if-exit-max.value`"
+    },
+    {
+      "id": "057-slab-ensures-value",
+      "clause": "slab.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `record {result : ray-Slab-Value; range-enter : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result.enter; range-exit : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result.exit; range-face : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result.face; range-normal : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result.normal}`"
+    },
+    {
+      "id": "058-slab-ensures-value",
+      "clause": "slab.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: write 1 pattern in each clause and bind the rest in the body by `\u03bb`, or give the type more arguments \u2014 the clauses write 4 patterns, and the declared type has only 1 explicit argument"
+    },
+    {
+      "id": "059-nonzero-ensures-value",
+      "clause": "nonzero.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ray-nonzero-returns-goal`: module `Rattle.plain.crate.needs` has no `ray-nonzero-returns-goal` that can be named from here (names in it that begin alike: `ray-nonzero-lemma`, `ray-nonzero-needs`, `ray-nonzero-no_answers`, `ray-nonzero-subject`)"
+    },
+    {
+      "id": "060-nonzero-ensures-value",
+      "clause": "nonzero.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this pattern needs a function (or path) type to bind, but the signature at this point is `ray-nonzero-ensures-as-written {\ud835\udcc1} record {} known.this-call known.args.x known.if-abs-lt.value`"
+    },
+    {
+      "id": "061-dot-ensures-value",
+      "clause": "dot.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `search`: no proof of `Estimate known.sqrt.result (length (exact known.args.self))` was found. A deeper search would find nothing either. These fit the goal, but a premise of each was left unproved: `given`, `square_root (v \u00b7 v) L (L * \u03b4 / 5)`, `record { \u2026 }`. An argument that a lemma's conclusion does not show, such as the middle term of a transitivity, is taken only from a hypothesis or a listed term that proves a premise: list the lemma for that premise with its arguments. A field that is a function, such as `known.this-call.ends`, is a lemma only where it is listed. It could not look into what is stated by `\u25cc\u2264\u25cc`, which does not unfold here"
+    },
+    {
+      "id": "062-dot-ensures-value",
+      "clause": "dot.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.vector-impl-Vec3-unit-returns-goal`: module `Rattle.plain.crate.needs` has no `vector-impl-Vec3-unit-returns-goal` that can be named from here (names in it that begin alike: `vector-impl-Vec3-unit-lemma`, `vector-impl-Vec3-unit-needs`, `vector-impl-Vec3-unit-no_answers`, `vector-impl-Vec3-unit-subject`, `vector-impl-Vec3-dot-at-returns`, `vector-impl-Vec3-dot-known-0`, `vector-impl-Vec3-dot-known-1`, `vector-impl-Vec3-dot-lemma`)"
+    },
+    {
+      "id": "063-mirrored-ensures-value",
+      "clause": "mirrored.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `record {result : vector-Vec3-Value; range-x : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result.x; range-y : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result.y; range-z : InRange {1 \u2294 \ud835\udcc1} (floats (plain binary64)) result.z}`"
+    },
+    {
+      "id": "064-mirrored-ensures-value",
+      "clause": "mirrored.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: this is applied to an argument but has type `vector-impl-Vec3-mirrored-ensures-as-written {1 \u2294 \ud835\udcc1} record {} known.this-call known.args.ray.toward known.in-Some.field-0.1.normal way.mirrored.result`"
+    },
+    {
+      "id": "065-unit-ensures-value",
+      "clause": "unit.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.vector-impl-Vec3-unit-returns-goal`: module `Rattle.plain.crate.needs` has no `vector-impl-Vec3-unit-returns-goal` that can be named from here (names in it that begin alike: `vector-impl-Vec3-unit-lemma`, `vector-impl-Vec3-unit-needs`, `vector-impl-Vec3-unit-no_answers`, `vector-impl-Vec3-unit-subject`, `vector-impl-Vec3-dot-at-returns`, `vector-impl-Vec3-dot-known-0`, `vector-impl-Vec3-dot-known-1`, `vector-impl-Vec3-dot-lemma`)"
+    },
+    {
+      "id": "066-unit-ensures-value",
+      "clause": "unit.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: write 1 pattern in each clause and bind the rest in the body by `\u03bb`, or give the type more arguments \u2014 the clauses write 2 patterns, and the declared type has only 1 explicit argument"
+    }
+  ]
+}

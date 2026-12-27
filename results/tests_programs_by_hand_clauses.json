@@ -1,0 +1,299 @@
+{
+  "crate": "/home/ubuntu/rattle-fork/rattle/tests/programs/by_hand/clauses",
+  "original": "PROVED",
+  "results": [
+    {
+      "id": "001-halves-requires-small",
+      "clause": "halves.requires.small",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "002-halves-requires-small",
+      "clause": "halves.requires.small",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `small` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "003-halves-ensures-sum",
+      "clause": "halves.ensures.sum",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `halves-ensures-as-written {\ud835\udcc1} record {} known.this-call 6 known.halves-low.result` has no field `sum`"
+    },
+    {
+      "id": "004-halves-ensures-sum",
+      "clause": "halves.ensures.sum",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `halves` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "005-halves-ensures-ordered",
+      "clause": "halves.ensures.ordered",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `halves-ensures-as-written {\ud835\udcc1} record {} known.this-call 6 known.halves-low.result` has no field `ordered`"
+    },
+    {
+      "id": "006-halves-ensures-ordered",
+      "clause": "halves.ensures.ordered",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `halves` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "007-below-ghost-limit",
+      "clause": "below.ghost.limit",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `limit` is not in scope"
+    },
+    {
+      "id": "008-below-ghost-limit",
+      "clause": "below.ghost.limit",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u2115`, but this has type `\u22a5`"
+    },
+    {
+      "id": "009-below-requires-value",
+      "clause": "below.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.small-below-requires-goal`: module `Rattle.clauses.crate.needs` has no `small-below-requires-goal` that can be named from here (names in it that begin alike: `small-at-halves-low-requires-clause-small`, `small-at-returns`, `small-given-check`, `small-halves-low-requires-clause-small-goal`, `small-known-0`, `small-known-1`, `small-lemma`, `small-needs`)"
+    },
+    {
+      "id": "010-below-requires-value",
+      "clause": "below.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.halves-low.result.0` = 3, `known.halves-low.result.1` = 3. It read 8 hypotheses about numbers, 6 of them from the fields of hypotheses that are records. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`"
+    },
+    {
+      "id": "011-below-ensures-value",
+      "clause": "below.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `small` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "012-below-ensures-value",
+      "clause": "below.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `below` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "013-small-ensures-value",
+      "clause": "small.ensures.value",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "014-small-ensures-value",
+      "clause": "small.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `small` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "015-wait-total-if-value",
+      "clause": "wait.total_if.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `loop-forever-measure` is not a field of record `wait-given` \u2014 its fields are `loop-forever`"
+    },
+    {
+      "id": "016-wait-total-if-value",
+      "clause": "wait.total_if.value",
+      "mutant": "false",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "017-wait-panics-only-if-value",
+      "clause": "wait.panics_only_if.value",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "018-wait-panics-only-if-value",
+      "clause": "wait.panics_only_if.value",
+      "mutant": "false",
+      "verdict": "NO-OP"
+    },
+    {
+      "id": "019-checked-panics-only-if-value",
+      "clause": "checked.panics_only_if.value",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "020-checked-panics-only-if-value",
+      "clause": "checked.panics_only_if.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `checked` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "021-bump-requires-value",
+      "clause": "bump.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `bump` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "022-bump-requires-value",
+      "clause": "bump.requires.value",
+      "mutant": "false",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "023-bump-ensures-value",
+      "clause": "bump.ensures.value",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "024-bump-ensures-value",
+      "clause": "bump.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `bump` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "025-bump-canceled-value",
+      "clause": "bump.canceled.value",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "026-bump-canceled-value",
+      "clause": "bump.canceled.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `bump` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "027-greet-requires-io",
+      "clause": "greet.requires.io",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `greet` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "028-greet-requires-io",
+      "clause": "greet.requires.io",
+      "mutant": "false",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "029-greet-always-io",
+      "clause": "greet.always.io",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "030-greet-always-io",
+      "clause": "greet.always.io",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `greet` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "031-greet-ensures-io",
+      "clause": "greet.ensures.io",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "032-greet-ensures-io",
+      "clause": "greet.ensures.io",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `greet` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "033-keep-requires--value",
+      "clause": "keep.requires*.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: as printed, the two types differ only where one has `raw_bytes \u2983M = S.machine\u2984 (pointer_of (first_value e.arguments.values)) (number_of (left_of (right_of e.arguments.models)))`"
+    },
+    {
+      "id": "034-keep-requires--value",
+      "clause": "keep.requires*.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `RattleOwnership.Formula.Formula {\ud835\udcc1}`, but this has type `Type 0`"
+    },
+    {
+      "id": "035-keep-ensures--value",
+      "clause": "keep.ensures*.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: computed as far as they go, the two types differ only where one has `emp` (expected) and the other has `raw_bytes \u2983M = S.machine\u2984 (pointer_of (first_value e.arguments.values)) (number_of (left_of (right_of e.arguments.models)))`"
+    },
+    {
+      "id": "036-keep-ensures--value",
+      "clause": "keep.ensures*.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `RattleOwnership.Formula.Formula {\ud835\udcc1}`, but this has type `Type 0`"
+    },
+    {
+      "id": "037-quiet-ensures-value",
+      "clause": "quiet.ensures.value",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "038-quiet-ensures-value",
+      "clause": "quiet.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `quiet` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "039-quiet-spec-value",
+      "clause": "quiet.spec.value",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "040-quiet-spec-value",
+      "clause": "quiet.spec.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: a `spec` takes the place of every other clause and mark, its crate's and its impls' too; under `#![total]`, add `#[partial]`"
+    },
+    {
+      "id": "041-in-a-closure-ensures-value",
+      "clause": "in_a_closure.ensures.value",
+      "mutant": "drop",
+      "verdict": "SURVIVED",
+      "detail": ""
+    },
+    {
+      "id": "042-in-a-closure-ensures-value",
+      "clause": "in_a_closure.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `in_a_closure` has goals that its tactic doesn't prove"
+    }
+  ]
+}

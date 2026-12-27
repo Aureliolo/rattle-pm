@@ -16,28 +16,28 @@ import unittest
 import zipfile
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "buzztail"
-LOADER = importlib.machinery.SourceFileLoader("buzztail", str(SCRIPT))
+SCRIPT = Path(__file__).resolve().parents[1] / "cargo-rattle"
+LOADER = importlib.machinery.SourceFileLoader("cargo_rattle", str(SCRIPT))
 SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
-buzztail = importlib.util.module_from_spec(SPEC)
-LOADER.exec_module(buzztail)
+crm = importlib.util.module_from_spec(SPEC)
+LOADER.exec_module(crm)
 
 
 def make_archive(folder, name, version, requires=None):
-    """Write a real package archive the way `buzztail pack` does: the one top
-    folder Bazel expects, with buzztail.json at its root. Returns
+    """Write a real package archive the way `cargo rattle pack` does: the one top
+    folder Bazel expects, with Rattle.json at its root. Returns
     (sha256, size)."""
     top = folder / ("%s-%s" % (name, version))
     (top / "src").mkdir(parents=True, exist_ok=True)
     manifest = {"name": name, "version": version,
                 "crates": {name: {"path": "."}},
                 "requires": requires or {}}
-    (top / "buzztail.json").write_text(json.dumps(manifest) + "\n")
+    (top / "Rattle.json").write_text(json.dumps(manifest) + "\n")
     (top / "src" / (name + ".rat")).write_text(
         "// %s %s\nlibrary %s\n" % (name, version, name))
     out = folder / ("%s-%s.zip" % (name, version))
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.write(top / "buzztail.json", top.name + "/buzztail.json")
+        z.write(top / "Rattle.json", top.name + "/Rattle.json")
         z.write(top / "src" / (name + ".rat"), top.name + "/src/" + name + ".rat")
     import hashlib
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
@@ -96,7 +96,7 @@ class IndexTests(unittest.TestCase):
         subprocess.run([sys.executable, str(SCRIPT), "add", "http",
                         "--index", str(self.index)], check=True,
                        capture_output=True)
-        lock = json.loads((self.root / "buzztail.json").read_text())
+        lock = json.loads((self.root / "Rattle.json").read_text())
         self.assertEqual(lock["packages"]["http"]["version"], "0.1.1")
         self.assertIn("ascii", lock["packages"])
         self.assertEqual(lock["packages"]["ascii"]["version"], "0.2.0")
@@ -113,7 +113,7 @@ class IndexTests(unittest.TestCase):
         subprocess.run([sys.executable, str(SCRIPT), "add", "http@0.1.1",
                         "--index", str(self.index)], check=True,
                        capture_output=True)
-        lock = json.loads((self.root / "buzztail.json").read_text())
+        lock = json.loads((self.root / "Rattle.json").read_text())
         self.assertEqual(lock["packages"]["http"]["version"], "0.1.1")
 
     def test_add_unknown_package_refused(self):
@@ -125,7 +125,7 @@ class IndexTests(unittest.TestCase):
 
     def test_audit_flags_yanked_lock(self):
         self.build()
-        (self.root / "buzztail.json").write_text(json.dumps(
+        (self.root / "Rattle.json").write_text(json.dumps(
             {"packages": {"http": {"version": "0.1.0", "url": "file://x",
                                    "sha256": "y"}}}) + "\n")
         proc = subprocess.run([sys.executable, str(SCRIPT), "audit",
@@ -136,7 +136,7 @@ class IndexTests(unittest.TestCase):
     def test_audit_passes_live_lock(self):
         self.build()
         s3, z3 = make_archive(self.root, "http", "0.1.1", {"ascii": "0.2.0"})
-        (self.root / "buzztail.json").write_text(json.dumps(
+        (self.root / "Rattle.json").write_text(json.dumps(
             {"packages": {"http": {"version": "0.1.1", "url": "file://x",
                                    "sha256": s3}}}) + "\n")
         proc = subprocess.run([sys.executable, str(SCRIPT), "audit",
@@ -146,7 +146,7 @@ class IndexTests(unittest.TestCase):
 
     def test_update_check_reports_stale(self):
         self.build()
-        (self.root / "buzztail.json").write_text(json.dumps(
+        (self.root / "Rattle.json").write_text(json.dumps(
             {"packages": {"http": {"version": "0.1.0", "url": "file://x",
                                    "sha256": "y"}}}) + "\n")
         proc = subprocess.run([sys.executable, str(SCRIPT), "update", "--check",
@@ -156,13 +156,13 @@ class IndexTests(unittest.TestCase):
 
     def test_update_moves_lock_forward(self):
         self.build()
-        (self.root / "buzztail.json").write_text(json.dumps(
+        (self.root / "Rattle.json").write_text(json.dumps(
             {"packages": {"http": {"version": "0.1.0", "url": "file://x",
                                    "sha256": "y"}}}) + "\n")
         subprocess.run([sys.executable, str(SCRIPT), "update",
                         "--index", str(self.index)], check=True,
                        capture_output=True)
-        lock = json.loads((self.root / "buzztail.json").read_text())
+        lock = json.loads((self.root / "Rattle.json").read_text())
         self.assertEqual(lock["packages"]["http"]["version"], "0.1.1")
 
     def test_add_and_update_prefer_release_over_its_prerelease(self):
@@ -176,7 +176,7 @@ class IndexTests(unittest.TestCase):
         def run(*args):
             subprocess.run([sys.executable, str(SCRIPT), *args, "--index", str(index)],
                            check=True, capture_output=True)
-            lock = json.loads((self.root / "buzztail.json").read_text())
+            lock = json.loads((self.root / "Rattle.json").read_text())
             return lock["packages"]["http"]["version"]
 
         self.assertEqual(run("add", "http"), "1.0.0")
@@ -185,7 +185,7 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(run("update"), "1.0.0")
 
     def test_prerelease_ordering(self):
-        key = buzztail.version_key
+        key = crm.version_key
         versions = ["0.9.9", "1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-alpha.beta",
                     "1.0.0-rc.2", "1.0.0-rc.10", "1.0.0"]
         for lower, higher in zip(versions, versions[1:]):
@@ -193,8 +193,8 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(key("1.0.0+build.3"), key("1.0.0"))
 
     def test_version_ordering_is_numeric(self):
-        self.assertEqual(buzztail.version_key("0.10.0") > buzztail.version_key("0.9.0"), True)
-        self.assertEqual(buzztail.version_key("0.1.10") > buzztail.version_key("0.1.9"), True)
+        self.assertEqual(crm.version_key("0.10.0") > crm.version_key("0.9.0"), True)
+        self.assertEqual(crm.version_key("0.1.10") > crm.version_key("0.1.9"), True)
 
 
 if __name__ == "__main__":

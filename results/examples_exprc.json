@@ -1,0 +1,748 @@
+{
+  "crate": "/home/ubuntu/rattle-fork/rattle/examples/exprc",
+  "original": "PROVED",
+  "results": [
+    {
+      "id": "001-assemble-ensures-value",
+      "clause": "assemble.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/001-assemble-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/001-assemble-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "002-assemble-ensures-value",
+      "clause": "assemble.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/002-assemble-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/002-assemble-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "003-encode-ensures-value",
+      "clause": "encode.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/003-encode-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/003-encode-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "004-encode-ensures-value",
+      "clause": "encode.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/004-encode-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/004-encode-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "005-encode-mov-imm-ensures-value",
+      "clause": "encode_mov_imm.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/005-encode-mov-imm-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/005-encode-mov-imm-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "006-encode-mov-imm-ensures-value",
+      "clause": "encode_mov_imm.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/006-encode-mov-imm-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/006-encode-mov-imm-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "007-encode-alu-ensures-value",
+      "clause": "encode_alu.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/007-encode-alu-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/007-encode-alu-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "008-encode-alu-ensures-value",
+      "clause": "encode_alu.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/008-encode-alu-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/008-encode-alu-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "009-encode-jump-ensures-value",
+      "clause": "encode_jump.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/009-encode-jump-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/009-encode-jump-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "010-encode-jump-ensures-value",
+      "clause": "encode_jump.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/010-encode-jump-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/010-encode-jump-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "011-mod-rm-requires-value",
+      "clause": "mod_rm.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/011-mod-rm-requires-value/BUILD.bazel:7:13: in logic rule //build/mutants/011-mod-rm-requires-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "012-mod-rm-requires-value",
+      "clause": "mod_rm.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/012-mod-rm-requires-value/BUILD.bazel:7:13: in logic rule //build/mutants/012-mod-rm-requires-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "013-mod-rm-ensures-value",
+      "clause": "mod_rm.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/013-mod-rm-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/013-mod-rm-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "014-mod-rm-ensures-value",
+      "clause": "mod_rm.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/014-mod-rm-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/014-mod-rm-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "015-number-ensures-value",
+      "clause": "number.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/015-number-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/015-number-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "016-number-ensures-value",
+      "clause": "number.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/016-number-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/016-number-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "017-little-endian-ensures-value",
+      "clause": "little_endian.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/017-little-endian-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/017-little-endian-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "018-little-endian-ensures-value",
+      "clause": "little_endian.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/018-little-endian-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/018-little-endian-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "019-elf-ensures-value",
+      "clause": "elf.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/019-elf-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/019-elf-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "020-elf-ensures-value",
+      "clause": "elf.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/020-elf-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/020-elf-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "021-header-requires-value",
+      "clause": "header.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/021-header-requires-value/BUILD.bazel:7:13: in logic rule //build/mutants/021-header-requires-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "022-header-requires-value",
+      "clause": "header.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/022-header-requires-value/BUILD.bazel:7:13: in logic rule //build/mutants/022-header-requires-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "023-header-ensures-size",
+      "clause": "header.ensures.size",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/023-header-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/023-header-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "024-header-ensures-size",
+      "clause": "header.ensures.size",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/024-header-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/024-header-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "025-header-ensures-parses",
+      "clause": "header.ensures.parses",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/025-header-ensures-parses/BUILD.bazel:7:13: in logic rule //build/mutants/025-header-ensures-parses:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "026-header-ensures-parses",
+      "clause": "header.ensures.parses",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/026-header-ensures-parses/BUILD.bazel:7:13: in logic rule //build/mutants/026-header-ensures-parses:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "027-fields-ensures-value",
+      "clause": "fields.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/027-fields-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/027-fields-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "028-fields-ensures-value",
+      "clause": "fields.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/028-fields-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/028-fields-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "029-evaluate-ensures-value",
+      "clause": "evaluate.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/029-evaluate-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/029-evaluate-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "030-evaluate-ensures-value",
+      "clause": "evaluate.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/030-evaluate-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/030-evaluate-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "031-visit-ensures-suffices",
+      "clause": "visit.ensures.suffices",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/031-visit-ensures-suffices/BUILD.bazel:7:13: in logic rule //build/mutants/031-visit-ensures-suffices:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "032-visit-ensures-suffices",
+      "clause": "visit.ensures.suffices",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/032-visit-ensures-suffices/BUILD.bazel:7:13: in logic rule //build/mutants/032-visit-ensures-suffices:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "033-visit-ensures-shrinks",
+      "clause": "visit.ensures.shrinks",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/033-visit-ensures-shrinks/BUILD.bazel:7:13: in logic rule //build/mutants/033-visit-ensures-shrinks:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "034-visit-ensures-shrinks",
+      "clause": "visit.ensures.shrinks",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/034-visit-ensures-shrinks/BUILD.bazel:7:13: in logic rule //build/mutants/034-visit-ensures-shrinks:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "035-unary-ensures-value",
+      "clause": "unary.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/035-unary-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/035-unary-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "036-unary-ensures-value",
+      "clause": "unary.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/036-unary-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/036-unary-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "037-binary-ensures-value",
+      "clause": "binary.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/037-binary-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/037-binary-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "038-binary-ensures-value",
+      "clause": "binary.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/038-binary-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/038-binary-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "039-eval-ensures-value",
+      "clause": "eval.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/039-eval-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/039-eval-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "040-eval-ensures-value",
+      "clause": "eval.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/040-eval-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/040-eval-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "041-eval-ensures-value",
+      "clause": "eval.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/041-eval-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/041-eval-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "042-eval-ensures-value",
+      "clause": "eval.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/042-eval-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/042-eval-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "043-eval-ensures-value",
+      "clause": "eval.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/043-eval-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/043-eval-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "044-eval-ensures-value",
+      "clause": "eval.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/044-eval-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/044-eval-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "045-interpret-ensures-value",
+      "clause": "interpret.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/045-interpret-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/045-interpret-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "046-interpret-ensures-value",
+      "clause": "interpret.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/046-interpret-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/046-interpret-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "047-compile-ensures-value",
+      "clause": "compile.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/047-compile-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/047-compile-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "048-compile-ensures-value",
+      "clause": "compile.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/048-compile-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/048-compile-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "049-link-ensures-value",
+      "clause": "link.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/049-link-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/049-link-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "050-link-ensures-value",
+      "clause": "link.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/050-link-ensures-value/BUILD.bazel:7:13: in logic rule //build/mutants/050-link-ensures-value:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "051-print-ensures-runs",
+      "clause": "print.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/051-print-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/051-print-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "052-print-ensures-runs",
+      "clause": "print.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/052-print-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/052-print-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "053-push-char-ensures-runs",
+      "clause": "push_char.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/053-push-char-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/053-push-char-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "054-push-char-ensures-runs",
+      "clause": "push_char.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/054-push-char-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/054-push-char-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "055-push-char-ensures-size",
+      "clause": "push_char.ensures.size",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/055-push-char-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/055-push-char-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "056-push-char-ensures-size",
+      "clause": "push_char.ensures.size",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/056-push-char-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/056-push-char-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "057-push-number-ensures-runs",
+      "clause": "push_number.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/057-push-number-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/057-push-number-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "058-push-number-ensures-runs",
+      "clause": "push_number.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/058-push-number-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/058-push-number-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "059-push-digit-ensures-runs",
+      "clause": "push_digit.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/059-push-digit-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/059-push-digit-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "060-push-digit-ensures-runs",
+      "clause": "push_digit.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/060-push-digit-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/060-push-digit-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "061-push-digit-ensures-size",
+      "clause": "push_digit.ensures.size",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/061-push-digit-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/061-push-digit-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "062-push-digit-ensures-size",
+      "clause": "push_digit.ensures.size",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/062-push-digit-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/062-push-digit-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "063-print-stack-ensures-runs",
+      "clause": "print_stack.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/063-print-stack-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/063-print-stack-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "064-print-stack-ensures-runs",
+      "clause": "print_stack.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/064-print-stack-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/064-print-stack-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "065-print-and-pop-ensures-runs",
+      "clause": "print_and_pop.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/065-print-and-pop-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/065-print-and-pop-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "066-print-and-pop-ensures-runs",
+      "clause": "print_and_pop.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/066-print-and-pop-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/066-print-and-pop-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "067-print-and-pop-ensures-size",
+      "clause": "print_and_pop.ensures.size",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/067-print-and-pop-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/067-print-and-pop-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "068-print-and-pop-ensures-size",
+      "clause": "print_and_pop.ensures.size",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/068-print-and-pop-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/068-print-and-pop-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "069-exit-ensures-runs",
+      "clause": "exit.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/069-exit-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/069-exit-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "070-exit-ensures-runs",
+      "clause": "exit.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/070-exit-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/070-exit-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "071-exit-ensures-size",
+      "clause": "exit.ensures.size",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/071-exit-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/071-exit-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "072-exit-ensures-size",
+      "clause": "exit.ensures.size",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/072-exit-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/072-exit-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "073-if-negative-ghost-pre",
+      "clause": "if_negative.ghost.pre",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/073-if-negative-ghost-pre/BUILD.bazel:7:13: in logic rule //build/mutants/073-if-negative-ghost-pre:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "074-if-negative-ghost-pre",
+      "clause": "if_negative.ghost.pre",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/074-if-negative-ghost-pre/BUILD.bazel:7:13: in logic rule //build/mutants/074-if-negative-ghost-pre:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "075-if-negative-ghost-depth",
+      "clause": "if_negative.ghost.depth",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/075-if-negative-ghost-depth/BUILD.bazel:7:13: in logic rule //build/mutants/075-if-negative-ghost-depth:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "076-if-negative-ghost-depth",
+      "clause": "if_negative.ghost.depth",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/076-if-negative-ghost-depth/BUILD.bazel:7:13: in logic rule //build/mutants/076-if-negative-ghost-depth:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "077-if-negative-ghost-post",
+      "clause": "if_negative.ghost.post",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/077-if-negative-ghost-post/BUILD.bazel:7:13: in logic rule //build/mutants/077-if-negative-ghost-post:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "078-if-negative-ghost-post",
+      "clause": "if_negative.ghost.post",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/078-if-negative-ghost-post/BUILD.bazel:7:13: in logic rule //build/mutants/078-if-negative-ghost-post:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "079-if-negative-requires-short",
+      "clause": "if_negative.requires.short",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/079-if-negative-requires-short/BUILD.bazel:7:13: in logic rule //build/mutants/079-if-negative-requires-short:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "080-if-negative-requires-short",
+      "clause": "if_negative.requires.short",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/080-if-negative-requires-short/BUILD.bazel:7:13: in logic rule //build/mutants/080-if-negative-requires-short:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "081-if-negative-requires-taken",
+      "clause": "if_negative.requires.taken",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/081-if-negative-requires-taken/BUILD.bazel:7:13: in logic rule //build/mutants/081-if-negative-requires-taken:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "082-if-negative-requires-taken",
+      "clause": "if_negative.requires.taken",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/082-if-negative-requires-taken/BUILD.bazel:7:13: in logic rule //build/mutants/082-if-negative-requires-taken:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "083-if-negative-requires-skipped",
+      "clause": "if_negative.requires.skipped",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/083-if-negative-requires-skipped/BUILD.bazel:7:13: in logic rule //build/mutants/083-if-negative-requires-skipped:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "084-if-negative-requires-skipped",
+      "clause": "if_negative.requires.skipped",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/084-if-negative-requires-skipped/BUILD.bazel:7:13: in logic rule //build/mutants/084-if-negative-requires-skipped:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "085-if-negative-ensures-runs",
+      "clause": "if_negative.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/085-if-negative-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/085-if-negative-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "086-if-negative-ensures-runs",
+      "clause": "if_negative.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/086-if-negative-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/086-if-negative-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "087-if-negative-ensures-size",
+      "clause": "if_negative.ensures.size",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/087-if-negative-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/087-if-negative-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "088-if-negative-ensures-size",
+      "clause": "if_negative.ensures.size",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/088-if-negative-ensures-size/BUILD.bazel:7:13: in logic rule //build/mutants/088-if-negative-ensures-size:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "089-repeat-until-zero-ghost-invariant",
+      "clause": "repeat_until_zero.ghost.invariant",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/089-repeat-until-zero-ghost-invariant/BUILD.bazel:7:13: in logic rule //build/mutants/089-repeat-until-zero-ghost-invariant:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "090-repeat-until-zero-ghost-invariant",
+      "clause": "repeat_until_zero.ghost.invariant",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/090-repeat-until-zero-ghost-invariant/BUILD.bazel:7:13: in logic rule //build/mutants/090-repeat-until-zero-ghost-invariant:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "091-repeat-until-zero-ghost-measure",
+      "clause": "repeat_until_zero.ghost.measure",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/091-repeat-until-zero-ghost-measure/BUILD.bazel:7:13: in logic rule //build/mutants/091-repeat-until-zero-ghost-measure:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "092-repeat-until-zero-ghost-measure",
+      "clause": "repeat_until_zero.ghost.measure",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/092-repeat-until-zero-ghost-measure/BUILD.bazel:7:13: in logic rule //build/mutants/092-repeat-until-zero-ghost-measure:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "093-repeat-until-zero-ghost-need",
+      "clause": "repeat_until_zero.ghost.need",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/093-repeat-until-zero-ghost-need/BUILD.bazel:7:13: in logic rule //build/mutants/093-repeat-until-zero-ghost-need:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "094-repeat-until-zero-ghost-need",
+      "clause": "repeat_until_zero.ghost.need",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/094-repeat-until-zero-ghost-need/BUILD.bazel:7:13: in logic rule //build/mutants/094-repeat-until-zero-ghost-need:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "095-repeat-until-zero-ghost-depth",
+      "clause": "repeat_until_zero.ghost.depth",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/095-repeat-until-zero-ghost-depth/BUILD.bazel:7:13: in logic rule //build/mutants/095-repeat-until-zero-ghost-depth:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "096-repeat-until-zero-ghost-depth",
+      "clause": "repeat_until_zero.ghost.depth",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/096-repeat-until-zero-ghost-depth/BUILD.bazel:7:13: in logic rule //build/mutants/096-repeat-until-zero-ghost-depth:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "097-repeat-until-zero-ghost-post",
+      "clause": "repeat_until_zero.ghost.post",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/097-repeat-until-zero-ghost-post/BUILD.bazel:7:13: in logic rule //build/mutants/097-repeat-until-zero-ghost-post:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "098-repeat-until-zero-ghost-post",
+      "clause": "repeat_until_zero.ghost.post",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/098-repeat-until-zero-ghost-post/BUILD.bazel:7:13: in logic rule //build/mutants/098-repeat-until-zero-ghost-post:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "099-repeat-until-zero-requires-short",
+      "clause": "repeat_until_zero.requires.short",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/099-repeat-until-zero-requires-short/BUILD.bazel:7:13: in logic rule //build/mutants/099-repeat-until-zero-requires-short:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "100-repeat-until-zero-requires-short",
+      "clause": "repeat_until_zero.requires.short",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/100-repeat-until-zero-requires-short/BUILD.bazel:7:13: in logic rule //build/mutants/100-repeat-until-zero-requires-short:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "101-repeat-until-zero-requires-turn",
+      "clause": "repeat_until_zero.requires.turn",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/101-repeat-until-zero-requires-turn/BUILD.bazel:7:13: in logic rule //build/mutants/101-repeat-until-zero-requires-turn:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "102-repeat-until-zero-requires-turn",
+      "clause": "repeat_until_zero.requires.turn",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/102-repeat-until-zero-requires-turn/BUILD.bazel:7:13: in logic rule //build/mutants/102-repeat-until-zero-requires-turn:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "103-repeat-until-zero-requires-room",
+      "clause": "repeat_until_zero.requires.room",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/103-repeat-until-zero-requires-room/BUILD.bazel:7:13: in logic rule //build/mutants/103-repeat-until-zero-requires-room:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "104-repeat-until-zero-requires-room",
+      "clause": "repeat_until_zero.requires.room",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/104-repeat-until-zero-requires-room/BUILD.bazel:7:13: in logic rule //build/mutants/104-repeat-until-zero-requires-room:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "105-repeat-until-zero-ensures-runs",
+      "clause": "repeat_until_zero.ensures.runs",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/105-repeat-until-zero-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/105-repeat-until-zero-ensures-runs:with_x86.sources: Visibility error:"
+    },
+    {
+      "id": "106-repeat-until-zero-ensures-runs",
+      "clause": "repeat_until_zero.ensures.runs",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "ERROR: /ephemeral/cache/rattle-agent-src/rattle/rattle/build/mutants/106-repeat-until-zero-ensures-runs/BUILD.bazel:7:13: in logic rule //build/mutants/106-repeat-until-zero-ensures-runs:with_x86.sources: Visibility error:"
+    }
+  ]
+}

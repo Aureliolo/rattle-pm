@@ -1,0 +1,356 @@
+{
+  "crate": "/home/ubuntu/rattle-fork/rattle/examples/rounding",
+  "original": "PROVED",
+  "results": [
+    {
+      "id": "001-listed-ensures-value",
+      "clause": "listed.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `mend` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "002-listed-ensures-value",
+      "clause": "listed.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `listed` has goals that its tactic doesn't prove"
+    },
+    {
+      "id": "003-mend-ensures-value",
+      "clause": "mend.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `record {result : Float; range : InRange {\ud835\udcc1} (floats (plain binary32)) result}` has no field `ensures`"
+    },
+    {
+      "id": "004-mend-ensures-value",
+      "clause": "mend.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.exp2-returns-goal`: module `Rattle.rounding.crate.needs` has no `exp2-returns-goal` that can be named from here (did you mean `exp-returns-goal`?)"
+    },
+    {
+      "id": "005-exp-ensures-value",
+      "clause": "exp.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.exp-returns-goal`: module `Rattle.rounding.crate.needs` has no `exp-returns-goal` that can be named from here (did you mean `exp2-returns-goal`?)"
+    },
+    {
+      "id": "006-exp-ensures-value",
+      "clause": "exp.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (exp it.args.x) it.exp.result`"
+    },
+    {
+      "id": "007-exp2-ensures-value",
+      "clause": "exp2.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.exp2-returns-goal`: module `Rattle.rounding.crate.needs` has no `exp2-returns-goal` that can be named from here (did you mean `exp-returns-goal`?)"
+    },
+    {
+      "id": "008-exp2-ensures-value",
+      "clause": "exp2.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `exp2-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "009-exp-m1-ensures-value",
+      "clause": "exp_m1.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.exp_m1-returns-goal`: module `Rattle.rounding.crate.needs` has no `exp_m1-returns-goal` that can be named from here (names in it that begin alike: `exp_m1-lemma`, `exp_m1-needs`, `exp_m1-no_answers`, `exp_m1-subject`)"
+    },
+    {
+      "id": "010-exp-m1-ensures-value",
+      "clause": "exp_m1.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (exp_m1 it.args.x) it.exp_m1.result`"
+    },
+    {
+      "id": "011-ln-ensures-value",
+      "clause": "ln.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ln-returns-goal`: module `Rattle.rounding.crate.needs` has no `ln-returns-goal` that can be named from here"
+    },
+    {
+      "id": "012-ln-ensures-value",
+      "clause": "ln.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `ln-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "013-log2-ensures-value",
+      "clause": "log2.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.log2-returns-goal`: module `Rattle.rounding.crate.needs` has no `log2-returns-goal` that can be named from here (did you mean `log10-returns-goal`?)"
+    },
+    {
+      "id": "014-log2-ensures-value",
+      "clause": "log2.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (log2 it.args.x) it.log2.result`"
+    },
+    {
+      "id": "015-log10-ensures-value",
+      "clause": "log10.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.log10-returns-goal`: module `Rattle.rounding.crate.needs` has no `log10-returns-goal` that can be named from here (did you mean `log2-returns-goal`?)"
+    },
+    {
+      "id": "016-log10-ensures-value",
+      "clause": "log10.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `log10-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "017-ln-1p-ensures-value",
+      "clause": "ln_1p.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.ln_1p-returns-goal`: module `Rattle.rounding.crate.needs` has no `ln_1p-returns-goal` that can be named from here (did you mean `ln-returns-goal`?)"
+    },
+    {
+      "id": "018-ln-1p-ensures-value",
+      "clause": "ln_1p.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `ln_1p-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "019-sinh-ensures-value",
+      "clause": "sinh.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.sinh-returns-goal`: module `Rattle.rounding.crate.needs` has no `sinh-returns-goal` that can be named from here (names in it that begin alike: `sinh-lemma`, `sinh-needs`, `sinh-no_answers`, `sinh-subject`)"
+    },
+    {
+      "id": "020-sinh-ensures-value",
+      "clause": "sinh.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `sinh-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "021-cosh-ensures-value",
+      "clause": "cosh.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.cosh-returns-goal`: module `Rattle.rounding.crate.needs` has no `cosh-returns-goal` that can be named from here (names in it that begin alike: `cosh-lemma`, `cosh-needs`, `cosh-no_answers`, `cosh-subject`)"
+    },
+    {
+      "id": "022-cosh-ensures-value",
+      "clause": "cosh.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (cosh it.args.x) it.cosh.result`"
+    },
+    {
+      "id": "023-tanh-ensures-value",
+      "clause": "tanh.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.tanh-returns-goal`: module `Rattle.rounding.crate.needs` has no `tanh-returns-goal` that can be named from here (names in it that begin alike: `tanh-lemma`, `tanh-needs`, `tanh-no_answers`, `tanh-subject`)"
+    },
+    {
+      "id": "024-tanh-ensures-value",
+      "clause": "tanh.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (tanh it.args.x) it.tanh.result`"
+    },
+    {
+      "id": "025-asinh-ensures-value",
+      "clause": "asinh.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.asinh-returns-goal`: module `Rattle.rounding.crate.needs` has no `asinh-returns-goal` that can be named from here (names in it that begin alike: `asinh-lemma`, `asinh-needs`, `asinh-no_answers`, `asinh-subject`, `asin-at-returns`, `asin-known-0`, `asin-lemma`, `asin-needs`)"
+    },
+    {
+      "id": "026-asinh-ensures-value",
+      "clause": "asinh.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `asinh-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "027-acosh-ensures-value",
+      "clause": "acosh.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.acosh-returns-goal`: module `Rattle.rounding.crate.needs` has no `acosh-returns-goal` that can be named from here (names in it that begin alike: `acosh-lemma`, `acosh-needs`, `acosh-no_answers`, `acosh-subject`, `acos-at-returns`, `acos-known-0`, `acos-lemma`, `acos-needs`)"
+    },
+    {
+      "id": "028-acosh-ensures-value",
+      "clause": "acosh.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `acosh-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "029-atanh-ensures-value",
+      "clause": "atanh.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.atanh-returns-goal`: module `Rattle.rounding.crate.needs` has no `atanh-returns-goal` that can be named from here (names in it that begin alike: `atanh-lemma`, `atanh-needs`, `atanh-no_answers`, `atanh-subject`, `atan-at-returns`, `atan-known-0`, `atan-lemma`, `atan-needs`)"
+    },
+    {
+      "id": "030-atanh-ensures-value",
+      "clause": "atanh.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (atanh it.args.x) it.atanh.result`"
+    },
+    {
+      "id": "031-asin-ensures-value",
+      "clause": "asin.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.asin-returns-goal`: module `Rattle.rounding.crate.needs` has no `asin-returns-goal` that can be named from here (names in it that begin alike: `asin-lemma`, `asin-needs`, `asin-no_answers`, `asin-subject`, `asinh-at-returns`, `asinh-known-0`, `asinh-known-1`, `asinh-lemma`)"
+    },
+    {
+      "id": "032-asin-ensures-value",
+      "clause": "asin.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (asin it.args.x) it.asin.result`"
+    },
+    {
+      "id": "033-acos-ensures-value",
+      "clause": "acos.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.acos-returns-goal`: module `Rattle.rounding.crate.needs` has no `acos-returns-goal` that can be named from here (names in it that begin alike: `acos-lemma`, `acos-needs`, `acos-no_answers`, `acos-subject`, `acosh-at-returns`, `acosh-known-0`, `acosh-lemma`, `acosh-needs`)"
+    },
+    {
+      "id": "034-acos-ensures-value",
+      "clause": "acos.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `acos-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "035-atan-ensures-value",
+      "clause": "atan.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.atan-returns-goal`: module `Rattle.rounding.crate.needs` has no `atan-returns-goal` that can be named from here (names in it that begin alike: `atan-lemma`, `atan-needs`, `atan-no_answers`, `atan-subject`, `atanh-at-returns`, `atanh-known-0`, `atanh-lemma`, `atanh-needs`)"
+    },
+    {
+      "id": "036-atan-ensures-value",
+      "clause": "atan.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The goal as printed shows that endpoint, but it is printed as written: either the endpoint stands under a call that computes, and what that computes to keeps only its parts or drops it (a projection of a pair or record has fired, a function by cases has taken a step, a definition does not use that argument), or it stands at a place that is not searched (a dimension, a face, a constructor's parameter), or what the goal shows is another term that is written alike (a path at the dimension `0` is written as a function at the number `0` is). The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `it.mend.result` in the goal `atan-ensures-as-written {\ud835\udcc1} record {} it.this-call it.args.x it.mend.result`"
+    },
+    {
+      "id": "037-cbrt-ensures-value",
+      "clause": "cbrt.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.cbrt-returns-goal`: module `Rattle.rounding.crate.needs` has no `cbrt-returns-goal` that can be named from here (names in it that begin alike: `cbrt-lemma`, `cbrt-needs`, `cbrt-no_answers`, `cbrt-subject`)"
+    },
+    {
+      "id": "038-cbrt-ensures-value",
+      "clause": "cbrt.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (cbrt it.args.x) it.cbrt.result`"
+    },
+    {
+      "id": "039-sin-requires-value",
+      "clause": "sin.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: record `Rattle.rounding.crate.needs.sin-known-0` has no field `requires` \u2014 the fields that can be named here are `this-call`, `args`, `ranges`, `sin`"
+    },
+    {
+      "id": "040-sin-requires-value",
+      "clause": "sin.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.sin-returns-goal`: module `Rattle.rounding.crate.needs` has no `sin-returns-goal` that can be named from here"
+    },
+    {
+      "id": "041-sin-ensures-value",
+      "clause": "sin.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.sin-returns-goal`: module `Rattle.rounding.crate.needs` has no `sin-returns-goal` that can be named from here"
+    },
+    {
+      "id": "042-sin-ensures-value",
+      "clause": "sin.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (sin it.args.x) it.sin.result`"
+    },
+    {
+      "id": "043-cos-requires-value",
+      "clause": "cos.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: record `Rattle.rounding.crate.needs.cos-known-0` has no field `requires` \u2014 the fields that can be named here are `this-call`, `args`, `ranges`, `cos`"
+    },
+    {
+      "id": "044-cos-requires-value",
+      "clause": "cos.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.cos-returns-goal`: module `Rattle.rounding.crate.needs` has no `cos-returns-goal` that can be named from here"
+    },
+    {
+      "id": "045-cos-ensures-value",
+      "clause": "cos.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.cos-returns-goal`: module `Rattle.rounding.crate.needs` has no `cos-returns-goal` that can be named from here"
+    },
+    {
+      "id": "046-cos-ensures-value",
+      "clause": "cos.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (cos it.args.x) it.cos.result`"
+    },
+    {
+      "id": "047-tan-requires-value",
+      "clause": "tan.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: record `Rattle.rounding.crate.needs.tan-known-0` has no field `requires` \u2014 the fields that can be named here are `this-call`, `args`, `ranges`, `tan`"
+    },
+    {
+      "id": "048-tan-requires-value",
+      "clause": "tan.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.tan-returns-goal`: module `Rattle.rounding.crate.needs` has no `tan-returns-goal` that can be named from here"
+    },
+    {
+      "id": "049-tan-ensures-value",
+      "clause": "tan.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.tan-returns-goal`: module `Rattle.rounding.crate.needs` has no `tan-returns-goal` that can be named from here"
+    },
+    {
+      "id": "050-tan-ensures-value",
+      "clause": "tan.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: expected type `\u22a5`, but this has type `Nearest (tan it.args.x) it.tan.result`"
+    }
+  ]
+}

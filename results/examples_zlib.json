@@ -1,0 +1,48 @@
+{
+  "crate": "/home/ubuntu/rattle-fork/rattle/examples/zlib",
+  "original": "PROVED",
+  "results": [
+    {
+      "id": "001-deflate-requires-value",
+      "clause": "deflate.requires.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: record `Rattle.codec.crate.needs.deflate-known-0` has no field `requires` \u2014 the fields that can be named here are `this-call`, `args`, `target`, `target-width`, `ranges`, `borrow-deflate`"
+    },
+    {
+      "id": "002-deflate-requires-value",
+      "clause": "deflate.requires.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.deflate-deflate-requires-goal`: module `Rattle.codec.crate.needs` has no `deflate-deflate-requires-goal` that can be named from here (names in it that begin alike: `deflate-lemma`, `deflate-needs`, `deflate-no_answers`, `deflate-subject`)"
+    },
+    {
+      "id": "003-deflate-ensures-value",
+      "clause": "deflate.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.deflate-returns-goal`: module `Rattle.codec.crate.needs` has no `deflate-returns-goal` that can be named from here (did you mean `inflate-returns-goal`?)"
+    },
+    {
+      "id": "004-deflate-ensures-value",
+      "clause": "deflate.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `known.args.out.new` in the goal `deflate-ensures-as-written {\ud835\udcc1} record {} known.this-call known.args.data known.args.level known.args.out known.deflate.result`"
+    },
+    {
+      "id": "005-inflate-ensures-value",
+      "clause": "inflate.ensures.value",
+      "mutant": "drop",
+      "verdict": "CAUGHT",
+      "detail": "error: `needs.inflate-returns-goal`: module `Rattle.codec.crate.needs` has no `inflate-returns-goal` that can be named from here (did you mean `deflate-returns-goal`?)"
+    },
+    {
+      "id": "006-inflate-ensures-value",
+      "clause": "inflate.ensures.value",
+      "mutant": "false",
+      "verdict": "CAUGHT",
+      "detail": "error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `known.args.out.new` in the goal `inflate-ensures-as-written {\ud835\udcc1} record {} known.this-call known.args.input known.args.out known.inflate.result`"
+    }
+  ]
+}
