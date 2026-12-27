@@ -17,16 +17,41 @@ $ rattle-pm check                    # run the prebuilt antt over the twins, rec
 | Command | Does |
 |---|---|
 | `new NAME [--lib]` | Scaffold `rattle.toml`, `BUILD.bazel`, `src/`, `specs/`, `proofs/`, git init + tag |
-| `add URL[@TAG]` | Edit `rattle.toml`, resolve via `git ls-remote`, fetch into `.rattle/store/`, write `rattle.lock` |
+| `add URL[@TAG]` | Edit `rattle.toml`, resolve from Rattlery or via `git ls-remote`, fetch into `.rattle/store/`, write `rattle.lock` |
 | `install [--frozen]` | Resolve + fetch everything; write or verify the lock |
 | `path NAME` | Print a locked package's store directory |
 | `check [FILES...]` | Run the prebuilt antt over every AnTT twin, print receipts, record them in `rattle.toml` (`--json`, `--quiet`, `--no-write`; exit 1 on any rejection) |
 | `proof-status [--json]` | Render the verdict table: what proved what (`✓` / `◌` / `✗`) |
 
-A dependency in this v0 prototype is a Git repo with `vX.Y.Z` tags, so the workflow needs no index server. This is not intended to compete with hosted registries; the longer-term question is how registries can consume portable proof evidence.
+A dependency in this v0 prototype is a Git repo with `vX.Y.Z` tags, so git alone needs no index server. This is not intended to compete with hosted registries; the longer-term question is how registries can consume portable proof evidence.
+
+For a `github.com` or `gitlab.com` URL at a version tag, [Rattlery](https://rattlery.dev) is the verified source beside git.
+When it has that version, the archive is used only if its SHA-256 is in Rattlery's log, under a checkpoint signed by the hub
+and witness keys pinned in the script. The server that sends the archive is not trusted. The two keys are, and Rattlery holds
+both today. When it has no entry, the git tag resolves as before. When it cannot be reached or answers with a server error
+while a new dependency is looked up, a warning says so and the git tag is used. A failed check stops the command. The lock
+names the source, and `install` keeps a git URL on git.
+
+The name and version of each new `github.com` and `gitlab.com` dependency at a version tag are sent to Rattlery, private
+ones too, unless `RATTLE_PM_RATTLERY=off`. That setting resolves new dependencies from git only. It also takes another
+address to ask. When a package from Rattlery has no `MODULE.bazel`, `add` prints Bazel lines that make Bazel download the
+package itself from Rattlery.
+
+Not checked:
+
+- the post-quantum signatures
+- who published a version
+- whether the archive equals the git tag
+- yanks or disputes after locking
+- any result of Rattlery proving a package again
+
+The index is unsigned, so a hub can hide a version from a first `add`. A first lock warns when Rattlery's operator
+imported the version and its author did not publish it. A package without `rattle.toml` shows as unproved in
+`proof-status`, also when Rattlery proved it again. A new key needs a new version of this script.
+
 The lock pins the exact revision *and* a canonical package-tree hash. Paths are encoded with
 POSIX separators, file paths and contents are length-framed, and the full SHA-256 digest is
-stored. Git metadata is excluded. Regression tests cover stable hashes across roots, metadata
+stored. For a Rattlery row, `rev` is the SHA-256 of the archive. Git metadata is excluded. Regression tests cover stable hashes across roots, metadata
 exclusion, and path/content changes. The `proved` field is a Rattle-specific
 declaration about the package; it is not, by itself, evidence that a verifier has run.
 
