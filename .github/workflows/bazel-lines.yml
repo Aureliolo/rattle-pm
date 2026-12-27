@@ -1,0 +1,88 @@
+name: bazel lines
+
+on:
+  push:
+    branches: [bazel-lines-check]
+
+permissions:
+  contents: read
+
+jobs:
+  bazel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: rattle-semver
+            url: https://github.com/Zdgsd/rattle-semver@v0.1.0
+            label: "@rtly_zdgsd_rattle-semver//:semver"
+          - package: moult
+            url: https://github.com/papaonlegs/moult@v0.1.3
+            label: "@moult//core:moult_core"
+    env:
+      USE_BAZEL_VERSION: "9.3.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: rattle-pm new and add, then place the printed lines
+        id: place
+        env:
+          URL: ${{ matrix.url }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/empty"
+          cd "$RUNNER_TEMP/empty"
+          python3 "$GITHUB_WORKSPACE/rattle-pm" new app
+          cd app
+          python3 "$GITHUB_WORKSPACE/rattle-pm" add "$URL" | tee ../add.log
+          awk '/add to \.bazelrc:$/ { f = ".bazelrc"; next }
+               /to MODULE\.bazel:$/ { f = "MODULE.bazel"; next }
+               f && /^    / { print substr($0, 5) >> f }' ../add.log
+          test -s MODULE.bazel
+          for f in .bazelrc MODULE.bazel; do
+            if [ -f "$f" ]; then echo "== $f"; cat "$f"; fi
+          done
+      - name: bazel mod graph with the printed lines only
+        run: |
+          cd "$RUNNER_TEMP/empty/app"
+          bazel mod graph
+      - name: Install rtly
+        if: ${{ !cancelled() && steps.place.outcome == 'success' }}
+        uses: rattlery/action@c271bad099cff298eb0a15123a318bfd8d33e434 # v0.6.0
+      - name: bazel mod graph with the rattle module from the package page added
+        if: ${{ !cancelled() && steps.place.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/empty/app"
+          printf '%s\n' \
+            'bazel_dep(name = "rattle")' \
+            'local_path_override(module_name = "rattle", path = ".rtly/rattle")' >> MODULE.bazel
+          rtly toolchain install
+          bazel mod graph
+      - name: bazel build a target that uses the package
+        if: ${{ !cancelled() && steps.place.outcome == 'success' }}
+        env:
+          LABEL: ${{ matrix.label }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/empty/app"
+          sed -i "s|\"@rattle//library/std\"|&, \"$LABEL\"|" BUILD.bazel
+          grep -F "$LABEL" BUILD.bazel
+          if [ "$PACKAGE" = rattle-semver ]; then
+            printf '%s\n' \
+              '#![targets("x86_64-linux")]' \
+              '' \
+              'use semver::range::satisfies;' \
+              '' \
+              '#[unconfined]' \
+              'fn main() {' \
+              '    if satisfies("1.5.0", "^1.2.3") {' \
+              '        println!("in range");' \
+              '    }' \
+              '}' > src/main.rt
+          fi
+          bazel build //:app
